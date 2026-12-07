@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * Material You (Material Design 3) Tonal Design System — Energy Corner
+ * 2 Signature Themes:
+ *   - Light: Rame & Petrolio (terracotta caldo + petrolio su bianco puro)
+ *   - Dark:  Google Finance Warm (#131314 + Blu Google + Corallo/Ciano)
+ * ============================================================================ */
+
+:root {
+  /* Light mode — Rame & Petrolio */
+  --md-primary: #b84a27;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdfd4;
+  --md-on-primary-container: #3b1004;
+
+  --md-secondary: #0f6b7a;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #cdebf0;
+  --md-on-secondary-container: #03262c;
+
+  --md-tertiary: #6d5e00;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #f9e48a;
+  --md-on-tertiary-container: #211b00;
+
+  --md-surface: #ffffff;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #eef3f9;
+  --md-surface-container: #e3ecf5;
+  --md-surface-container-high: #d7e4f0;
+  --md-surface-container-highest: #cbdceb;
+
+  --md-on-surface: #1b1b1a;
+  --md-on-surface-variant: #4b545e;
+  --md-outline: #7b848e;
+  --md-outline-variant: #bccad8;
+
+  /* Semantic accents: Luce (warm amber) & Gas (sky/cyan blue) */
+  --md-luce: #b45309;
+  --md-luce-container: #fef3c7;
+  --md-on-luce-container: #451a03;
+
+  --md-gas: #0369a1;
+  --md-gas-container: #e0f2fe;
+  --md-on-gas-container: #082f49;
+
+  --md-error: #ba1a1a;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  --md-warning: #9a5b00;
+  --md-warning-container: #ffedd5;
+  --md-on-warning-container: #431407;
+
+  /* Chart harmonious tonal palette */
+  --chart-1: #c2522d;
+  --chart-2: #0f6b7a;
+  --chart-3: #d97706;
+  --chart-4: #4f46e5;
+  --chart-5: #059669;
+  --chart-grid: rgba(82, 80, 76, 0.14);
+
+  /* Fasce orarie luce — Costa Amalfitana (Blu tirreno, Azzurro cielo, Sabbia calda) */
+  --band-f1: #1a5f9e;
+  --band-f2: #5ba4cf;
+  --band-f3: #e2b778;
+}
+
+.dark {
+  /* Dark mode — Google Finance Warm */
+  --md-primary: #8ab4f8;
+  --md-on-primary: #062e6f;
+  --md-primary-container: #1a3a63;
+  --md-on-primary-container: #d2e3fc;
+
+  --md-secondary: #f28b82;
+  --md-on-secondary: #410e0b;
+  --md-secondary-container: #4a2321;
+  --md-on-secondary-container: #fad2cf;
+
+  --md-tertiary: #fdd663;
+  --md-on-tertiary: #3b2a00;
+  --md-tertiary-container: #45350b;
+  --md-on-tertiary-container: #fef0c3;
+
+  --md-surface: #131314;
+  --md-surface-container-lowest: #0d0e10;
+  --md-surface-container-low: #1b1c1e;
+  --md-surface-container: #222427;
+  --md-surface-container-high: #2b2d31;
+  --md-surface-container-highest: #35373c;
+
+  --md-on-surface: #e8eaed;
+  --md-on-surface-variant: #9aa0a6;
+  --md-outline: #7c828a;
+  --md-outline-variant: #3c4043;
+
+  --md-luce: #fdd663;
+  --md-luce-container: #3c2f0c;
+  --md-on-luce-container: #fef0c3;
+
+  --md-gas: #78d9ec;
+  --md-gas-container: #143640;
+  --md-on-gas-container: #cbf0f8;
+
+  --md-error: #f28b82;
+  --md-error-container: #5c1916;
+  --md-on-error-container: #fad2cf;
+
+  --md-warning: #fdd663;
+  --md-warning-container: #453208;
+  --md-on-warning-container: #fef0c3;
+
+  /* Google Finance Warm chart palette */
+  --chart-1: #f28b82;
+  --chart-2: #78d9ec;
+  --chart-3: #8ab4f8;
+  --chart-4: #c58af9;
+  --chart-5: #fdd663;
+  --chart-grid: rgba(154, 160, 166, 0.14);
+
+  /* Fasce orarie luce — Costa Amalfitana Notturna */
+  --band-f1: #5a8fd6;
+  --band-f2: #7eb8d4;
+  --band-f3: #d8b77c;
+}
+
+/* ============================================================================
+ * Base Typography & Surface Styles
+ * ============================================================================ */
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+    scrollbar-gutter: stable;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    transition: background-color 280ms cubic-bezier(0.2, 0, 0, 1), color 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  section, article, header {
+    transition: background-color 280ms cubic-bezier(0.2, 0, 0, 1), border-color 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  h1, h2, h3, h4, .font-display, button, input, select, option, textarea {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--md-outline-variant);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-outline);
+}
+
+/* Material 3 styling for Recharts Brush (Google Finance-style mini-timeline) */
+.recharts-brush > rect {
+  rx: 10px;
+  ry: 10px;
+  stroke: var(--md-outline-variant);
+}
+
+.recharts-brush-slide {
+  fill: var(--md-primary);
+  fill-opacity: 0.16;
+}
+
+.recharts-brush-traveller rect {
+  rx: 5px;
+  ry: 5px;
+  fill: var(--md-primary);
+}
+
+.recharts-brush-traveller line {
+  stroke: var(--md-on-primary);
+}
+
+.recharts-brush-texts text {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  fill: var(--md-on-surface-variant);
+}
+
+/* Google Fonts & soft airy Material 3 legends across all Recharts charts */
+.recharts-wrapper text,
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+}
+
+.recharts-default-legend {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  padding-top: 12px !important;
+}
+
+.recharts-legend-item {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  margin-right: 0 !important;
+}
+
+.recharts-legend-item-text {
+  color: var(--md-on-surface-variant) !important;
+  font-size: 13px !important;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+/* ============================================================================
+ * Minimalist Gmail/EPLAN-style circular header buttons & Gemini AI Drawer
+ * ============================================================================ */
+.ec-icon-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.ec-icon-btn:hover {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+}
+
+.ec-icon-btn.is-active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+@keyframes ecTypingDot {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.35; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.ec-gemini-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 12, 16, 0.36);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.ec-gemini-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ec-gemini-drawer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: 420px;
+  max-width: calc(100vw - 40px);
+  z-index: 91;
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 28px));
+  opacity: 0.4;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 240ms ease,
+              visibility 280ms ease;
+}
+
+.dark .ec-gemini-drawer {
+  background: var(--md-surface-container-low);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+}
+
+.ec-gemini-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ec-gemini-suggest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ec-gemini-suggest:hover {
+  background: var(--md-surface-container);
+}
+
+.ec-gemini-typing span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--md-primary);
+  animation: ecTypingDot 1.2s infinite ease-in-out both;
+}
+
+.ec-gemini-typing span:nth-child(2) { animation-delay: 0.18s; }
+.ec-gemini-typing span:nth-child(3) { animation-delay: 0.36s; }
+
+/* Smooth Material 3 view swap (triggers on filter/metric toggle, NOT on window resize) */
+@keyframes ecSoftSwap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ec-soft-swap {
+  animation: ecSoftSwap 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Sculpted Material 3 elevation relief for Landing cards */
+.ec-landing-card {
+  background-color: color-mix(in srgb, var(--md-surface-container-low) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 78%, transparent);
+  box-shadow:
+    0 10px 26px -8px rgba(15, 23, 42, 0.11),
+    0 3px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ec-landing-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 34px -8px rgba(15, 23, 42, 0.15),
+    0 6px 14px -3px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ec-landing-card-main {
+  background-color: color-mix(in srgb, var(--md-surface-container-low) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 85%, transparent);
+  box-shadow:
+    0 20px 48px -12px rgba(15, 23, 42, 0.16),
+    0 8px 18px -6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .ec-landing-card {
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.5),
+    0 4px 10px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .ec-landing-card:hover {
+  box-shadow:
+    0 18px 36px -8px rgba(0, 0, 0, 0.62),
+    0 6px 14px -3px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .ec-landing-card-main {
+  box-shadow:
+    0 24px 56px -12px rgba(0, 0, 0, 0.65),
+    0 10px 22px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
