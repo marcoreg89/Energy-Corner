@@ -1,0 +1,20 @@
+# Dependencies & build
+node_modules/
+dist/
+.vite/
+
+# IDE / OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# PRIVACY & SECRETS - Never commit API keys, Firebase credentials or personal bills!
+API.txt
+firebase-service-account.json
+.env
+.env.local
+bollette/
+storico_energia.json
+EPLAN Performance Reports/
+*.tmp
